@@ -7,27 +7,25 @@ document.querySelectorAll(".copy").forEach((btn) => {
     } catch {
       btn.textContent = "select it by hand";
     }
-    btn.dataset.copied = "";
     setTimeout(() => {
       btn.textContent = "copy";
-      delete btn.dataset.copied;
     }, 1600);
   });
 });
 
 const patSound = new Audio("patpat.mp3");
 patSound.preload = "auto";
-const patBtn = document.querySelector(".pat");
+const patTargets = document.querySelectorAll("[data-pat]");
 
-const pat = (x, y) => {
+const pat = (x, y, target) => {
   const s = patSound.cloneNode();
   s.volume = 0.8;
   s.play().catch(() => {});
 
-  if (patBtn) {
-    patBtn.classList.remove("squish");
-    void patBtn.offsetWidth; // restart the animation on rapid pats
-    patBtn.classList.add("squish");
+  if (target) {
+    target.classList.remove("squish");
+    void target.offsetWidth;
+    target.classList.add("squish");
   }
 
   const el = document.createElement("span");
@@ -38,23 +36,23 @@ const pat = (x, y) => {
   el.style.setProperty("--dx", `${(Math.random() - 0.5) * 50}px`);
   el.style.setProperty("--dy", "-70px");
   el.style.setProperty("--rot", `${(Math.random() - 0.5) * 40}deg`);
-  el.style.setProperty("--c", "#ffb627");
   document.body.append(el);
   el.addEventListener("animationend", () => el.remove());
 };
 
 const patFrom = (el) => {
   const r = el.getBoundingClientRect();
-  pat(r.left + r.width / 2, r.top + r.height / 2);
+  pat(r.left + r.width / 2, r.top + r.height / 3, el);
 };
 
-patBtn?.addEventListener("click", () => patFrom(patBtn));
+patTargets.forEach((el) => el.addEventListener("click", () => patFrom(el)));
 
 let lastKey = "";
 document.addEventListener("keydown", (e) => {
   if (e.target.closest("input, textarea, [contenteditable]")) return;
   if (e.key === "3" && lastKey === ":") {
-    if (patBtn && patBtn.getBoundingClientRect().bottom > 0) patFrom(patBtn);
+    const first = patTargets[0];
+    if (first && first.getBoundingClientRect().bottom > 0) patFrom(first);
     else pat(innerWidth / 2, innerHeight / 2);
   }
   if (e.key !== "Shift") lastKey = e.key;
