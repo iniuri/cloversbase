@@ -1,48 +1,55 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1520">
   <title>hardware / throwingfires</title>
-  <meta name="theme-color" content="#242424">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400;500&display=swap">
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three.r134.min.js"></script>
+  <script defer src="vendor/vanta.net.min.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="panel">
-    <header class="top">
-      <a href="index.html" class="brand" aria-label="throwingfires, home"><span>throwingfires :3</span><img src="pfp.png" alt="" width="48" height="48"></a>
-      <nav aria-label="main">
-        <ul class="nav">
-          <li><a href="about.html">about</a></li>
-          <li><a href="projects.html">projects</a></li>
-          <li><a href="hardware.html" aria-current="page">hardware</a></li>
-          <li><a href="coolstuff.html">cool stuff</a></li>
-          <li><a href="contacts.html">contacts</a></li>
-        </ul>
-      </nav>
-    </header>
-    <div class="line"></div>
-
-    <main class="page">
-      <h1>Hardware</h1>
-      <div class="body">
-        <dl class="specs">
-          <div><dt>GPU:</dt><dd>MSI RTX 4070 SUPER 12GB VRAM</dd></div>
-          <div><dt>CPU:</dt><dd>Intel core I5 - 14400F | 10 cores / 16 threads</dd></div>
-          <div><dt>RAM:</dt><dd>32GB DDR5</dd></div>
-          <div><dt>Storage:</dt><dd>2TB Samsung 990 EVO M.2 NVMe</dd></div>
-          <div><dt>OS:</dt><dd>Windows 11 Home</dd></div>
-        </dl>
-        <p>i mostly play roblox on it, but plenty of other games too!</p>
-      </div>
-    </main>
+  <div id="wallpaper" aria-hidden="true"></div>
+  <div class="desktop">
+    <div class="window">
+      <header>
+        <a href="index.html"><img src="icons/clover.svg" width="21" height="21" alt="">cloversbase.fun / hardware</a>
+        <div class="grip" aria-hidden="true"></div>
+        <div class="controls">
+          <button type="button" id="minimize" aria-label="minimize"><svg aria-hidden="true" class="i-minimize" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+          <button type="button" id="maximize" aria-label="maximize"><svg aria-hidden="true" class="i-maximize" viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg><svg aria-hidden="true" class="i-restore" viewBox="0 0 24 24"><path d="M4 8h12v12H4z M8 8V4h12v12h-4"/></svg></button>
+          <button type="button" id="close" aria-label="close"><svg aria-hidden="true" class="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        </div>
+      </header>
+      <main class="page hardware">
+        <div class="page-heading">
+          <a href="index.html">home</a>
+          <h1>hardware</h1>
+        </div>
+        <section>
+          <dl>
+            <div><dt>gpu</dt><dd>msi rtx 4070 super (12 gb vram)</dd></div>
+            <div><dt>cpu</dt><dd>intel core i5-14400f (10 cores, 16 threads)</dd></div>
+            <div><dt>ram</dt><dd>32 gb ddr5</dd></div>
+            <div><dt>storage</dt><dd>2 tb samsung 990 evo m.2 nvme</dd></div>
+            <div><dt>os</dt><dd>windows 11 home</dd></div>
+          </dl>
+          <p>all this for roblox.</p>
+        </section>
+        <nav aria-label="pages">
+          <a href="about.html">about</a>
+          <a href="projects.html">projects</a>
+          <a href="hardware.html" aria-current="page">hardware</a>
+          <a href="coolstuff.html">cool stuff</a>
+          <a href="contacts.html">contacts</a>
+        </nav>
+      </main>
+    </div>
+    <button id="reopen" type="button" hidden><img src="icons/clover.svg" width="48" height="48" alt=""><span>cloversbase.fun</span></button>
+    <footer><a href="credits.html">credits</a></footer>
   </div>
-  <script src="bg.js" defer></script>
-  <script src="script.js" defer></script>
 </body>
 </html>

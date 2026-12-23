@@ -1,45 +1,51 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1b1520">
   <title>contacts / throwingfires</title>
-  <meta name="theme-color" content="#242424">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400;500&display=swap">
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="style.css">
+  <script defer src="vendor/three.r134.min.js"></script>
+  <script defer src="vendor/vanta.net.min.js"></script>
+  <script defer src="script.js"></script>
 </head>
 <body>
-  <canvas id="bg" aria-hidden="true"></canvas>
-  <div class="panel">
-    <header class="top">
-      <a href="index.html" class="brand" aria-label="throwingfires, home"><span>throwingfires :3</span><img src="pfp.png" alt="" width="48" height="48"></a>
-      <nav aria-label="main">
-        <ul class="nav">
-          <li><a href="about.html">about</a></li>
-          <li><a href="projects.html">projects</a></li>
-          <li><a href="hardware.html">hardware</a></li>
-          <li><a href="coolstuff.html">cool stuff</a></li>
-          <li><a href="contacts.html" aria-current="page">contacts</a></li>
-        </ul>
-      </nav>
-    </header>
-    <div class="line"></div>
-
-    <main class="page">
-      <h1>Contacts</h1>
-      <div class="body">
-        <dl class="specs">
-          <div><dt>Discord:</dt><dd><span id="c-discord">throwingfires</span> <button class="copy br" type="button" data-copy="c-discord">copy</button></dd></div>
-          <div><dt>Matrix:</dt><dd><span id="c-matrix">@throwingfires:matrix.org</span> <button class="copy br" type="button" data-copy="c-matrix">copy</button> <span class="note">(i barely check this one)</span></dd></div>
-        </dl>
-        <p>hi!!! i'm on gmt+1, so give me some time to reply. no calls though, sorry!</p>
-      </div>
-    </main>
+  <div id="wallpaper" aria-hidden="true"></div>
+  <div class="desktop">
+    <div class="window">
+      <header>
+        <a href="index.html"><img src="icons/clover.svg" width="21" height="21" alt="">cloversbase.fun / contacts</a>
+        <div class="grip" aria-hidden="true"></div>
+        <div class="controls">
+          <button type="button" id="minimize" aria-label="minimize"><svg aria-hidden="true" class="i-minimize" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
+          <button type="button" id="maximize" aria-label="maximize"><svg aria-hidden="true" class="i-maximize" viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg><svg aria-hidden="true" class="i-restore" viewBox="0 0 24 24"><path d="M4 8h12v12H4z M8 8V4h12v12h-4"/></svg></button>
+          <button type="button" id="close" aria-label="close"><svg aria-hidden="true" class="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
+        </div>
+      </header>
+      <main class="page contacts">
+        <div class="page-heading">
+          <a href="index.html">home</a>
+          <h1>contacts</h1>
+        </div>
+        <section>
+          <p>i'm GMT+1, i am most of the time on discord and i do not like calls.</p>
+          <dl>
+              <div><dt>discord</dt><dd><span id="discord">throwingfires</span><button type="button" class="copy" data-copy="discord"><span aria-live="polite">copy</span></button></dd></div>
+          </dl>
+        </section>
+        <nav aria-label="pages">
+          <a href="about.html">about</a>
+          <a href="projects.html">projects</a>
+          <a href="hardware.html">hardware</a>
+          <a href="coolstuff.html">cool stuff</a>
+          <a href="contacts.html" aria-current="page">contacts</a>
+        </nav>
+      </main>
+    </div>
+    <button id="reopen" type="button" hidden><img src="icons/clover.svg" width="48" height="48" alt=""><span>cloversbase.fun</span></button>
+    <footer><a href="credits.html">credits</a></footer>
   </div>
-  <script src="bg.js" defer></script>
-  <script src="script.js" defer></script>
 </body>
 </html>
