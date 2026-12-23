@@ -1,52 +1,40 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1b1520">
   <title>cool stuff / throwingfires</title>
-  <link rel="icon" href="favicon.ico">
+  <meta name="description" content="throwingfires' corner of the internet. Computers, games, and cool sites.">
+  <meta name="theme-color" content="#ff5533">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;900&display=swap">
   <link rel="stylesheet" href="style.css">
-  <script defer src="vendor/three.r134.min.js"></script>
-  <script defer src="vendor/vanta.net.min.js"></script>
-  <script defer src="script.js"></script>
 </head>
-<body>
-  <div id="wallpaper" aria-hidden="true"></div>
-  <div class="desktop">
-    <div class="window">
-      <header>
-        <a href="index.html"><img src="icons/clover.svg" width="21" height="21" alt="">cloversbase.fun / cool stuff</a>
-        <div class="grip" aria-hidden="true"></div>
-        <div class="controls">
-          <button type="button" id="minimize" aria-label="minimize"><svg aria-hidden="true" class="i-minimize" viewBox="0 0 24 24"><path d="M4 12h16"/></svg></button>
-          <button type="button" id="maximize" aria-label="maximize"><svg aria-hidden="true" class="i-maximize" viewBox="0 0 24 24"><path d="M5 5h14v14H5z"/></svg><svg aria-hidden="true" class="i-restore" viewBox="0 0 24 24"><path d="M4 8h12v12H4z M8 8V4h12v12h-4"/></svg></button>
-          <button type="button" id="close" aria-label="close"><svg aria-hidden="true" class="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></svg></button>
-        </div>
-      </header>
-      <main class="page coolstuff">
-        <div class="page-heading">
-          <a href="index.html">home</a>
-          <h1>cool stuff</h1>
-        </div>
-        <section>
-          <p>some friends' sites and other stuff i've found online</p>
-          <div class="friends">
-            <a href="https://oli.xenia.gay/" target="_blank" rel="noopener"><img src="https://oli.xenia.gay/button.gif" alt="" width="176" height="62"><span>oli.xenia.gay</span></a>
-            <a href="https://anamelessguy1.github.io/" target="_blank" rel="noopener"><img src="https://anamelessguy1.github.io/img/88x31.png" alt="" width="176" height="62"><span>anamelessguy1.github.io</span></a>
-          </div>
-        </section>
-        <nav aria-label="pages">
-          <a href="about.html">about</a>
-          <a href="projects.html">projects</a>
-          <a href="hardware.html">hardware</a>
-          <a href="coolstuff.html" aria-current="page">cool stuff</a>
-          <a href="contacts.html">contacts</a>
-        </nav>
-      </main>
-    </div>
-    <button id="reopen" type="button" hidden><img src="icons/clover.svg" width="48" height="48" alt=""><span>cloversbase.fun</span></button>
-    <footer><a href="credits.html">credits</a></footer>
+<body data-page="coolstuff">
+  <canvas id="goo" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <main>
+      <h1>cool stuff</h1>
+      <p>some friends' sites and other stuff i've found online</p>
+      <div class="buttons">
+        <a href="https://oli.xenia.gay/" target="_blank" rel="noopener"><img src="https://oli.xenia.gay/button.gif" alt="" width="176" height="62"><span>oli.xenia.gay</span></a>
+        <a href="https://anamelessguy1.github.io/" target="_blank" rel="noopener"><img src="https://anamelessguy1.github.io/img/88x31.png" alt="" width="176" height="62"><span>anamelessguy1.github.io</span></a>
+      </div>
+    </main>
+    <nav aria-label="main">
+      <a href="index.html" data-page="index">home</a>
+      <a href="about.html" data-page="about">about</a>
+      <a href="projects.html" data-page="projects">projects</a>
+      <a href="hardware.html" data-page="hardware">hardware</a>
+      <a href="contacts.html" data-page="contacts">contacts</a>
+      <a href="credits.html" data-page="credits">credits</a>
+    </nav>
   </div>
+
+  <script src="script.js" defer></script>
+  <script src="goo.js" defer></script>
 </body>
 </html>
